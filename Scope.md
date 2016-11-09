@@ -1,0 +1,3 @@
+JSR-356 (WebSockets) nor the CDI specifications have detailed a Scope for the WebSocket connection lifecycle. Citō has defined `@WebSocketScoped` annotation to assign to your beans. The scope is linked only to that connection session, defined by `javax.websocket.Session#getId`.
+
+As WebSocket connections are persistent connections and work independently to `@SessionScoped` beans. At the moment there is no interoperability between the two, however it could be argued a `@WebSocketScoped` bean could cascade to a `@SessionScoped` one. Hopefully, the JSR specification experts will sort this out soon as we can adopt this, but in the meantime you have something to use.
