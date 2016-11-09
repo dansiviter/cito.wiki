@@ -1,0 +1,1 @@
+Citō uses a similar security mechanisms to Servlet and JAX-RS.
