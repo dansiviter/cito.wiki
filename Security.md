@@ -1,1 +1,0 @@
-Security can be broken down into two areas: [[Authentication]] and [[Vulnerabilities]]. Therefore please see the respective pages for those topic.
