@@ -16,4 +16,4 @@ First import the core into your project:
 
 Core is automatically pulled in via both [Artemis](../artemis) and [WebSocket](../websocket) so no need to include if you're using either of those. It's recommended you use the [BOM](../bom) to ensure you have the correct versions and assist in upgrading at a later date.
 
-**Note:** Something that creates a `javax.jms.ConnectionFactory` via CDI must exist in the classpath of the application so a binding between the broker and Citō can be made.
+:information_source: **Note:** Something that creates a `javax.jms.ConnectionFactory` via CDI must exist in the classpath of the application so a binding between the broker and Citō can be made.
