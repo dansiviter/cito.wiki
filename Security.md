@@ -2,19 +2,16 @@
 
 Phew, now that’s out of the way...
 
-Citö has been written to aid conforming to the 2017 OWASP Top 10 with potential to extend by the developer as they see fit. Unfortunately for you this does mean a little work to both understand the potential risk and how they can be mitigated.
+Citö has been written to aid conforming to the [2017 OWASP Top 10](https://www.owasp.org/index.php/Top_10_2017-Top_10) with potential to extend by the developer as they see fit. Unfortunately for you this does mean a little work to both understand the potential risk and how they can be mitigated.
 
 By designing it to be simple from the ground up using sensible defaults the aim is to mitigate vulnerabilities through misconfiguration and aid rectification if they surface.
 
 # WebSocket Connection
 A initial WebSocket Upgrade request is like any other HTTP request, therefore it should get the same treatment. This means CSRF protection, authorisation, etc.,. It also means it's recommended all traffic is sent using TLS to prevent snooping of traffic in transit.
 
-Although an underlying protocol on top of WebSockets may have a authentication mechanism e.g. STOMP login/passcode) it's recommended this is avoided using a HTTP mechanism in its place, thus ensuring the client is permitted prior to the WebSocket and associated resources being established. This would mean any ReST and WebSocket traffic is treated in the same way reducing the potential for misconfiguration. It also means less chance of credentials being passed in clear text. More information is available on the OWASP Authentication Cheat Sheet: https://www.owasp.org/index.php/Authentication_Cheat_Sheet
+Although an underlying protocol on top of WebSockets may have a authentication mechanism e.g. STOMP login/passcode) it's recommended this is avoided using a HTTP mechanism in its place, thus ensuring the client is permitted prior to the WebSocket and associated resources being established. This would mean any ReST and WebSocket traffic is treated in the same way reducing the potential for misconfiguration. It also means less chance of credentials being passed in clear text. More information is available on the [OWASP Authentication Cheat Sheet](https://www.owasp.org/index.php/Authentication_Cheat_Sheet).
 
-This approach is also recommended for CSRF. There is an example on the OWASP CSRF Cheat Sheet on how to use a servlet @WebFilter to perform this.
-
-https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet
-
+This approach is also recommended for CSRF. There is an example on the [OWASP CSRF Cheat Sheet](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet) on how to use a servlet @WebFilter to perform this.
 
 # Data
 Once a connection is authorised and originates from where you expect then next issue is the structure and contents of the data. As Citö uses a layered approach via STOMP messages, through to object serialisation and validation. These are explained below.
@@ -22,9 +19,9 @@ Once a connection is authorised and originates from where you expect then next i
 ## STOMP
 Regardless of the payload all STOMP messages must first be parsed. This gives a certain level of protection prior to parsing a payload. The STOMP protocol takes a rather no-nonsense approach to poorly structured documents; it sends an ERROR disconnects the client. The spec also recommends implementing limits to header count and length as well as payload size. Citö purposefully does not perform this and therefore relies on the WebSocket implementation to set a maximum size of a frame. This ensures simplicity as well as still maintaining buffer overflow type attack protection.
 
-**Note: see WebSocketContainer#setMaxBinaryMessageBufferSize and Session#setMaxBinaryMessageBufferSize on how to set a max size. However Undertow uses the shared buffer which by default is to 16KB.**
+**Note: see `WebSocketContainer#setMaxBinaryMessageBufferSize` and `Session#setMaxBinaryMessageBufferSize` on how to set a max size. However Undertow uses the shared buffer which by default is to 16KB.**
 
-Citö will by default will strongly stick to the STOMP specifications. For example, message types that don't permit a body or a body size that does not identically match the content-length will result in an ERROR and termination of connection. However, the contents of the body will not be validated at this point, see Validation section for that.
+Citö will by default will strongly stick to the STOMP specifications. For example, message types that don't permit a body or a body size that does not identically match the content-length will result in an `ERROR` and termination of connection. However, the contents of the body will not be validated at this point, see Validation section for that.
 
 STOMP headers can potentially alter how a broker may behave so be aware. At the moment any header is permitted, however this will change to be a whitelisted approach with #45.
 
@@ -49,8 +46,8 @@ Using `SecurityCustomiser` class means the rules will be analysed at start up. I
 
 
 ## Serialisation
-This is performed on both inbound SEND and outbound messages. For inbound this could be forwarding to the broker via JMS, a @OnSend application handler or both. If neither exists again an ERROR sent and client connection terminated (detecting a theme?!). 
-For @OnSend messages it is consumed by the application code it’ll be desearialised based on Content-Type header and a compatible BodyReader into an object, by default JSON and String types are supported. 
+This is performed on both inbound `SEND` and outbound messages. For inbound this could be forwarding to the broker via JMS, a `@OnSend` application handler or both. If neither exists again an `ERROR` sent and client connection terminated (detecting a theme?!). 
+For `@OnSend` messages it is consumed by the application code it’ll be de-serialised based on Content-Type header and a compatible `BodyReader` into an object, by default JSON and String types are supported. 
 
 **Warning: it’s recommended the String one is avoided for production data due to it’s loose validation.**
 
@@ -69,7 +66,7 @@ To inform Citö to use validation, simply use @Valid annotation on the handler:
 	public void onFooSend(@Valid MyMessage msg) {
 	  ...
 
-The contents of this bean will the be checked against the Beans Validation instance for conformity. Any errors found, yea you guessed it, will result in an ERROR and connection terminated.
+The contents of this bean will the be checked against the Beans Validation instance for conformity. Any errors found, yea you guessed it, will result in an `ERROR` and connection terminated.
 
 **Note: Sanitising imports and using Strong types is one of the most powerful tools in reducing the attack surface therefore it’s important that as much as possible is validated and sanitised, especially Strings. Only permit the minimum required to achieve and resist the temptation to permit free types as you think you might need it: YAGNI!**
 
