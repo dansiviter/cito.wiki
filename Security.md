@@ -71,7 +71,7 @@ The contents of this bean will the be checked against the Beans Validation insta
 **Note: Sanitising imports and using Strong types is one of the most powerful tools in reducing the attack surface therefore it’s important that as much as possible is validated and sanitised, especially Strings. Only permit the minimum required to achieve and resist the temptation to permit free types as you think you might need it: YAGNI!**
 
 # Parameters
-For SEND destinations Citö has a convenience @PathParam annotation to pass matching sections to the @OnSend. Unfortunately, only Strings are currently permitted so this value should be manually validated for a suitable value.
+For `SEND` destinations Citö has a convenience `@PathParam` annotation to pass matching sections to the `@OnSend`. Unfortunately, only Strings are currently permitted so this value should be manually validated for a suitable value.
 
 **Note: Open Param Conversion #20 to address this.**
 
