@@ -1,4 +1,4 @@
-**Disclaimer: Security is the responsibility of the person and/or company deploying software with or without Citö. I make no no claims to the software itself including, but not limited to, it’s lack of exploits which is reflected in the licence. This is purely a guide on how to help reduce the attack surface when using Citö.**
+**Disclaimer: As per the Apache Licence 2.0, Citö is "distributed in an 'AS IS' BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND". This is purely a guide to help reduce the attack surface when using a technology like Citö.**
 
 Phew, now that’s out of the way...
 
@@ -7,11 +7,11 @@ Citö has been written to aid conforming to the [2017 OWASP Top 10](https://www.
 By designing it to be simple from the ground up using sensible defaults the aim is to mitigate vulnerabilities through misconfiguration and aid rectification if they surface.
 
 # WebSocket
-A initial WebSocket Upgrade request is like any other HTTP request, therefore it can be treated in the same way. This means CSRF protection, authorisation, etc.,. It also means it's recommended all traffic is sent using TLS to prevent snooping of traffic in transit.
+A initial WebSocket Upgrade request is like any other HTTP request, therefore it can be treated in the same way. This means CSRF protection, authorisation, etc.,. It also means it's recommended all traffic is sent using Transport Layer Security (TsD) to prevent snooping of traffic in transit.
 
-Although an underlying protocol on top of WebSockets may have a authentication mechanism e.g. STOMP login/passcode) it's recommended this is avoided using a HTTP mechanism in its place, thus ensuring the client is permitted prior to the WebSocket and associated resources being established. This would mean any ReST and WebSocket traffic is treated in the same way reducing the potential for misconfiguration. It also means less chance of credentials being passed in clear text. More information is available on the [OWASP Authentication Cheat Sheet](https://www.owasp.org/index.php/Authentication_Cheat_Sheet).
+Although an underlying protocol on top of WebSockets may have a authentication mechanism e.g. STOMP login/passcode) this is best avoided and using a HTTP mechanism in its place , thus ensuring the client is permitted prior to the WebSocket and associated resources being established. This would mean any ReST and WebSocket traffic is treated in the same way reducing the potential for misconfiguration. It also means less chance of credentials being passed and logged in clear text. More information is available on the [OWASP Authentication Cheat Sheet](https://www.owasp.org/index.php/Authentication_Cheat_Sheet).
 
-This approach is also recommended for CSRF. There is an example on the [OWASP CSRF Cheat Sheet](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet) on how to use a servlet @WebFilter to perform this.
+This approach is also recommended for CSRF. There is an example on the [OWASP CSRF Cheat Sheet](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)_Prevention_Cheat_Sheet) on how to use a servlet `@WebFilter` to perform this.
 
 # Data
 Once a connection is authorised and originates from where you expect then next issue is the structure and contents of the data. As Citö uses a layered approach via STOMP messages, through to object serialisation and validation. These are explained below.
