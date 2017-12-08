@@ -6,8 +6,8 @@ Citö has been written to aid conforming to the [2017 OWASP Top 10](https://www.
 
 By designing it to be simple from the ground up using sensible defaults the aim is to mitigate vulnerabilities through misconfiguration and aid rectification if they surface.
 
-# WebSocket Connection
-A initial WebSocket Upgrade request is like any other HTTP request, therefore it should get the same treatment. This means CSRF protection, authorisation, etc.,. It also means it's recommended all traffic is sent using TLS to prevent snooping of traffic in transit.
+# WebSocket
+A initial WebSocket Upgrade request is like any other HTTP request, therefore it can be treated in the same way. This means CSRF protection, authorisation, etc.,. It also means it's recommended all traffic is sent using TLS to prevent snooping of traffic in transit.
 
 Although an underlying protocol on top of WebSockets may have a authentication mechanism e.g. STOMP login/passcode) it's recommended this is avoided using a HTTP mechanism in its place, thus ensuring the client is permitted prior to the WebSocket and associated resources being established. This would mean any ReST and WebSocket traffic is treated in the same way reducing the potential for misconfiguration. It also means less chance of credentials being passed in clear text. More information is available on the [OWASP Authentication Cheat Sheet](https://www.owasp.org/index.php/Authentication_Cheat_Sheet).
 
@@ -17,7 +17,7 @@ This approach is also recommended for CSRF. There is an example on the [OWASP CS
 Once a connection is authorised and originates from where you expect then next issue is the structure and contents of the data. As Citö uses a layered approach via STOMP messages, through to object serialisation and validation. These are explained below.
 
 ## STOMP
-Regardless of the payload all STOMP messages must first be parsed. This gives a certain level of protection prior to parsing a payload. The STOMP protocol takes a rather no-nonsense approach to poorly structured documents; it sends an ERROR disconnects the client. The spec also recommends implementing limits to header count and length as well as payload size. Citö purposefully does not perform this and therefore relies on the WebSocket implementation to set a maximum size of a frame. This ensures simplicity as well as still maintaining buffer overflow type attack protection.
+Regardless of the payload all STOMP messages must first be parsed. This gives a certain level of protection prior to parsing a payload. The STOMP protocol takes a rather no-nonsense approach to poorly structured documents; it sends an `ERROR` disconnects the client. The spec also recommends implementing limits to header count and length as well as payload size. Citö purposefully does not perform this and therefore relies on the WebSocket implementation to set a maximum size of a frame. This ensures simplicity as well as still maintaining buffer overflow type attack protection.
 
 **Note: see `WebSocketContainer#setMaxBinaryMessageBufferSize` and `Session#setMaxBinaryMessageBufferSize` on how to set a max size. However Undertow uses the shared buffer which by default is to 16KB.**
 
