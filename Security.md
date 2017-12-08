@@ -26,7 +26,7 @@ Citö will by default will strongly stick to the STOMP specifications. For examp
 STOMP headers can potentially alter how a broker may behave so be aware. At the moment any header is permitted, however this will change to be a whitelisted approach with #45.
 
 ## Authorisation
-A user is not authenticated, however it’s possible they’re not authorised for a particular action on on a destination; Citö has a granular and extensible mechanism to perform this. By default all destinations are permitted to all users. However, it may be essential to prevent access for a user with a specific role, or just those who have passed authorisation. This is done using the `SecurityCustomiser` class:
+A user at this point is now authenticated, however it’s possible they’re not authorised for a particular action on on a destination; Citö has a granular and extensible mechanism configure this. By default all destinations are permitted to all users. However, it may be essential to prevent access for a user with a specific role, or just those who have passed authorisation. This is done using the `SecurityCustomiser` class:
 
 	@Dependent // preferred scope
 	public class Customiser implements SecurityCustomiser {
