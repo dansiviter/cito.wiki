@@ -25,3 +25,6 @@ swarm:
 
 # Scalability
 Sorry, nothing yet. Not that Citō doesn't scale, I've just not got round to writing this.
+
+# System Resources
+Again, nothing to see here yet. Citō has been written using near-to zero GC techniques to reduce the memory churn, but I will elaborate.
