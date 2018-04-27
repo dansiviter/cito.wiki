@@ -3,17 +3,28 @@
 
 Citō has been written as a flexible, scalable, standards based and low-latency push technology in a [microservices](http://www.martinfowler.com/articles/microservices.html) world.
 
-<sub>**Note:** I've specifically not used the term 'real-time' as this is not a [real-time computing system](https://en.wikipedia.org/wiki/Real-time_computing). I wouldn't recommend using this, or many of the other technologies marketing that wrongly use it, to control the ABS on your car! However, it's unashamedly here so bots pick up the term.</sub> 
+👍 If there is a topic not detailed here, be sure to raise an Issue and I'll do my best to cover it.
 
 # Getting Started #
-First import the core into your project:
+First include the Citō into the project. In this example we're using the WebSocket project :
 
 	<dependency>
 		<groupId>io.cito</groupId>
-		<artifactId>core</artifactId>
+		<artifactId>websocket</artifactId>
 		<version>x.x.x</version>
 	</dependency>
 
-Core is automatically pulled in via both [Artemis](../artemis) and [WebSocket](../websocket) so no need to include if you're using either of those. It's recommended you use the [BOM](../bom) to ensure you have the correct versions and assist in upgrading at a later date.
+👍  It's recommended you use the [BOM](../bom) to ensure you have the correct versions and assist in upgrading at a later date.
 
-:information_source: **Note:** Something that creates a `javax.jms.ConnectionFactory` via CDI must exist in the classpath of the application so a binding between the broker and Citō can be made.
+Using the `websocket` module by default this will setup the WebSocket connection at `<context-root>/ws`.
+
+As Citō uses JMS we must make a `javax.jms.ConnectionFactory` available to the runtime. Due to restrictions in JEE Web or EJB application this must create JMS client type connection:
+
+	public class ConnectionFactoryProvider {
+	  @Produces @ApplicationScoped
+	  public ConnectionFactory connectionFactory() {
+	    // return ConnectionFactory instance
+	  }
+	}
+
+...and that's it. Evidently, this does not detail the finer points of setting up destinations, security and the JMS broker itself but that's all you need to get up and running. Often an example is the best way to convey a point so head over to the [Echo example application](../../../cito-echo) for more info.
