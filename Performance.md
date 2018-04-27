@@ -1,7 +1,7 @@
-Performance can mean different things to different people, however the aim is to cover most topic here.
+Performance can mean different things to different people, however the aim is to cover most topics here.
 
 # Latency
-Regardless of what other peoples marketing states, sending data over the internet is never going to be [real-time](https://en.wikipedia.org/wiki/Real-time_computing)... sorry! We can be very low latency though, but even we are limited by [distance and the laws of physics](https://royal.pingdom.com/2007/06/01/theoretical-vs-real-world-speed-limit-of-ping/). Although Citö adds very little overhead to message processing, careful needs to be taken on how it's utilised especially on how you chose to serialise your data or your choice of JMS broker which may add precious milliseconds.
+Regardless of what other peoples marketing states, sending data over the internet is never going to be [real-time](https://en.wikipedia.org/wiki/Real-time_computing)... sorry! We can be very low latency though, but even we are limited by [distance and the laws of physics](https://royal.pingdom.com/2007/06/01/theoretical-vs-real-world-speed-limit-of-ping/). Although Citö adds very little overhead to message processing, care needs to be taken on how it's utilised especially on how you chose to serialise your data or your choice of JMS broker which may add precious milliseconds.
 
 As we can't control what path the data is sent over the internet, we can monitor it by periodically calculating and plotting the Round Trip Time (RTT).
 
